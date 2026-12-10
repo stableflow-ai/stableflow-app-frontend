@@ -45,7 +45,7 @@ const Ecosystem = () => {
             <h2 className="text-[26px] leading-none font-normal text-black">
               <span className="">Supported </span>Stablecoins
             </h2>
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
               {ECOSYSTEM_STABLECOINS.map((token) => (
                 <div
                   key={token.symbol}
