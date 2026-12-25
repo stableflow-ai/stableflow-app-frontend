@@ -13,6 +13,8 @@ export const suiDAppKit = createDAppKit({
   autoConnect: false,
   enableBurnerWallet: false,
   walletInitializers: [],
+  // Keep the hosted Slush wallet off. It registers without the extension, so the
+  // picker would mark Slush as detected and a click would open my.slush.app.
   slushWalletConfig: null,
   storage: typeof window !== "undefined" ? localStorage : undefined,
   storageKey: SUI_DAPP_KIT_STORAGE_KEY,
