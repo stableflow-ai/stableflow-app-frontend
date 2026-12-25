@@ -7,7 +7,7 @@ import { Service } from "@/services/constants";
 import { csl } from "@/utils/log";
 import { BridgeDefaultWallets } from "@/config";
 import { SuiGrpcClient } from "@mysten/sui/grpc";
-import { getChainRpcUrl } from "@/config/chains";
+import { createSuiGrpcClient } from "./client";
 
 const SUI_COIN_TYPE = "0x2::sui::SUI";
 const DEFAULT_GAS_LIMIT = 3000000n;
@@ -21,10 +21,7 @@ export default class SuiWallet {
   constructor(options: { account: any | null; signAndExecuteTransaction: any; }) {
     this.signAndExecuteTransaction = options.signAndExecuteTransaction;
     this.account = options.account;
-    this.suiClient = new SuiGrpcClient({
-      network: "mainnet",
-      baseUrl: getChainRpcUrl("Sui").rpcUrl,
-    });
+    this.suiClient = createSuiGrpcClient("mainnet");
   }
 
   // Transfer SUI
