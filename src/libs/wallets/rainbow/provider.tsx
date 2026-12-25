@@ -51,7 +51,7 @@ import { getChainRpcUrl } from "@/config/chains";
 import { useEVMWalletInfo } from "@/hooks/use-evm-wallet-info";
 import { metadata } from "./metadata";
 import { generateRpcSignature } from "@/libs/signature";
-import { PROXY_RPC_DOMAIN } from "@/config/api";
+import { PROXY_RPC_URL } from "@/config/api";
 import { getSignedProviderByChainId, isExecutionRevert } from "@/utils/evm-rpc-providers";
 
 // Read-only JSON-RPC methods that a wallet signer may trigger while populating
@@ -132,7 +132,7 @@ const arc = defineChain({
 
 // RPC_CHAINS="tron,solana,aptos,aptos,sui,ethereum,arbitrum,bsc,avalanche,base,polygon,gnosis,optimism,berachain,monad,xlayer,plasma,mantle,megaeth,ink,stable,celo,sei,fraxtal,katana,pharos,arc"
 const isSignedRpcUrl = (rpcUrl: string) => {
-  return rpcUrl.includes(PROXY_RPC_DOMAIN);
+  return rpcUrl.includes(PROXY_RPC_URL);
 }
 
 const getSignedRpcHttpConfig = (rpcUrl: string, chain: string) => {

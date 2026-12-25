@@ -6,6 +6,7 @@ import { useDebounceFn } from "ahooks";
 import { useWalletSelector } from "../hooks/use-wallet-selector";
 import WalletSelector, { type WalletSelectorItem } from "../components/wallet-selector";
 import { SUI_DAPP_KIT_STORAGE_KEY, suiDAppKit } from "./dapp-kit";
+import { SLUSH_WEB_WALLET_ID, SUI_WALLET_PRESETS } from "./config";
 
 import {
   DAppKitProvider,
@@ -31,18 +32,17 @@ export default function SuiProvider({
   );
 }
 
-const AllWallets = [
-  {
-    name: "Phantom",
-    icon: "/wallets/phantom.svg",
-    url: "https://phantom.com/",
-  },
-  {
-    name: "OKX Wallet",
-    icon: "/wallets/okx.png",
-    url: "https://web3.okx.com/download",
-  },
-];
+function findInstalledSuiWallet(
+  wallets: ReturnType<typeof useWallets>,
+  presetName: string,
+) {
+  return wallets.find((wallet) => {
+    if (wallet.name !== presetName) return false;
+    if (presetName !== "Slush") return true;
+    // Ignore the hosted Slush wallet. DETECTED should mean the browser extension is installed.
+    return getWalletUniqueIdentifier(wallet) !== SLUSH_WEB_WALLET_ID;
+  });
+}
 
 const Content = () => {
   const [mounted, setMounted] = useState(false);
@@ -79,8 +79,8 @@ const Content = () => {
   const [selectorWallets, walletByKey] = useMemo(() => {
     const items: WalletSelectorItem[] = [];
     const byKey = new Map<string, (typeof wallets)[number]>();
-    for (const preset of AllWallets) {
-      const installedWallet = wallets.find((wallet) => wallet.name === preset.name);
+    for (const preset of SUI_WALLET_PRESETS) {
+      const installedWallet = findInstalledSuiWallet(wallets, preset.name);
       if (installedWallet) {
         byKey.set(installedWallet.name, installedWallet);
         items.push({

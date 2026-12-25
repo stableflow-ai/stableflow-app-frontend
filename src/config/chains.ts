@@ -1,6 +1,6 @@
 import type { Service } from "@/services/constants";
 import { getStableflowChainLogo } from "@/utils/format/logo";
-import { PROXY_RPC_DOMAIN } from "./api";
+import { PROXY_RPC_URL } from "./api";
 
 export const chainTypes: Record<string, { value: string; name: string; color: string; bg: string; bgColor: string; icon: string; iconGray: string; }> = {
   near: {
@@ -71,7 +71,7 @@ export const chainTypes: Record<string, { value: string; name: string; color: st
 const HeliusRpcApiKey = import.meta.env.VITE_HELIUS_RPC_API_KEY;
 const AlchemyRpcApiKey = import.meta.env.VITE_ALCHEMY_RPC_API_KEY;
 
-const ProxyRpcHost = `https://${PROXY_RPC_DOMAIN}/rpc`;
+const ProxyRpcHost = `${PROXY_RPC_URL}/rpc`;
 
 export const chainsRpcUrls: Record<string, string[]> = {
   "Ethereum": [
@@ -187,7 +187,7 @@ export const chainsRpcUrls: Record<string, string[]> = {
     "https://toncenter.com/api/v2/jsonRPC",
   ],
   "Sui": [
-    // `${ProxyRpcHost}/sui`,
+    `${ProxyRpcHost}/sui`,
     "https://fullnode.mainnet.sui.io:443",
   ],
   "Katana": [

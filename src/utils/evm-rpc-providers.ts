@@ -1,4 +1,4 @@
-import { PROXY_RPC_DOMAIN } from "@/config/api";
+import { PROXY_RPC_URL } from "@/config/api";
 import chains, { type ChainType, type TokenChain } from "@/config/chains";
 import { generateRpcSignature } from "@/libs/signature";
 import { ethers } from "ethers";
@@ -125,14 +125,14 @@ export function evmRpcFallbackProvider(chain: TokenChain): SignedRpcProvider {
 
   const sortedUrls: string[] = [...rpcUrls].sort(
     (a: string, b: string) =>
-      (b.includes(PROXY_RPC_DOMAIN) ? 1 : 0) - (a.includes(PROXY_RPC_DOMAIN) ? 1 : 0)
+      (b.includes(PROXY_RPC_URL) ? 1 : 0) - (a.includes(PROXY_RPC_URL) ? 1 : 0)
   );
 
   const rpcChainSlug = ChainNameMap[chain.blockchain];
 
   const providers = sortedUrls.map(
     (rpc: string) => {
-      if (rpc.includes(PROXY_RPC_DOMAIN)) {
+      if (rpc.includes(PROXY_RPC_URL)) {
         const req = new ethers.FetchRequest(rpc);
         req.preflightFunc = async (r) => {
           const { headers } = generateRpcSignature(rpcChainSlug);

@@ -1,4 +1,4 @@
-import { PROXY_RPC_DOMAIN } from "@/config/api";
+import { PROXY_RPC_URL } from "@/config/api";
 import { getChainRpcUrl } from "@/config/chains";
 import { generateRpcSignature } from "@/libs/signature";
 import { TronWeb } from "tronweb";
@@ -46,7 +46,7 @@ export const createSignedTronWeb = () => {
     privateKey: "",
   });
 
-  if (fullHost.includes(PROXY_RPC_DOMAIN)) {
+  if (fullHost.includes(PROXY_RPC_URL)) {
     // HttpProvider.instance is an axios client at runtime, but tronweb's types omit interceptors.
     attachSignatureInterceptor(tronWeb.fullNode as unknown as AxiosLikeProvider);
     attachSignatureInterceptor(tronWeb.solidityNode as unknown as AxiosLikeProvider);

@@ -1,4 +1,4 @@
-import { PROXY_RPC_DOMAIN } from "@/config/api";
+import { PROXY_RPC_URL } from "@/config/api";
 import { getChainRpcUrl } from "@/config/chains";
 import { generateRpcSignature } from "@/libs/signature";
 import { csl } from "@/utils/log";
@@ -46,7 +46,7 @@ export const getActiveSolanaConnection = (connection: Connection): Connection =>
  * node answers 401, which makes the fallback stick on a public endpoint.
  */
 export const getSolanaConnectionConfig = (rpcUrl: string): ConnectionConfig => {
-  if (!rpcUrl.includes(PROXY_RPC_DOMAIN)) {
+  if (!rpcUrl.includes(PROXY_RPC_URL)) {
     return { commitment: "confirmed" };
   }
 
@@ -182,7 +182,7 @@ export const getAvailableSolanaRpcUrl = async (options?: { isQuerySignature?: bo
   }
 
   const formatRpcUrl = (rpcUrl: string) => {
-    if (!isQuerySignature || !rpcUrl.includes(PROXY_RPC_DOMAIN)) {
+    if (!isQuerySignature || !rpcUrl.includes(PROXY_RPC_URL)) {
       return rpcUrl;
     }
     const rpcSignature = generateRpcSignature("solana");
